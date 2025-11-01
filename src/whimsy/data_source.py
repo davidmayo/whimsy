@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import threading
-from typing import TYPE_CHECKING, Any, Callable, Protocol, Iterable, Sequence, overload
+from typing import TYPE_CHECKING, Any, Callable, Protocol, Iterable, overload
 
 import pandas as pd
 
@@ -179,9 +179,11 @@ if __name__ == "__main__":
 
         if not path.exists():
             with path.open("w", encoding="utf-8") as f:
-                print(f"DEBUG [create data]: Creating new CSV file with header at {path}.")
+                print(
+                    f"DEBUG [create data]: Creating new CSV file with header at {path}."
+                )
                 f.write('"timestamp_utc","x","y","z"\n')
-        
+
         timestamp = now
         x = random.gauss(10, 2)
         y = random.gauss(20, 2)
@@ -189,7 +191,6 @@ if __name__ == "__main__":
         with path.open("a", encoding="utf-8") as f:
             # print("DEBUG [create data]: Creating new CSV line.")
             f.write(f'"{timestamp.isoformat()}","{x}","{y}","{z}"\n')
-
 
     class _FakeDataThread(threading.Thread):
         def __init__(self, *, path: Path, delay: float = 1.0) -> None:
@@ -206,7 +207,6 @@ if __name__ == "__main__":
                 _generate_fake_csv(path=self._path)
                 time.sleep(self._delay)
 
-
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_dir_path = Path(temp_dir)
         csv_path = temp_dir_path / "time_series.csv"
@@ -219,10 +219,10 @@ if __name__ == "__main__":
         # )
         data_thread = _FakeDataThread(path=csv_path, delay=0.1)
         import os
+
         for root, dirs, files in os.walk(temp_dir):
             print(root, dirs, files)
         data_thread.start()
-
 
         # with tempfile.TemporaryFile(encoding="utf-8", mode="w+") as temp_file:
         #     tempfile.__path__
